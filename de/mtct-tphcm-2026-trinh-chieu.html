@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP. HỒ CHÍ MINH 2025–2026 - Trình chiếu</title>
+<style>:root{--m:#262626}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{--n:#1C7378;margin:0;background:color-mix(in srgb,var(--m) 13%,#fff);color:#1E1A1B;font:17px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body.luyen-tap{--n:#2C5D96}body.lam-bai{--n:#BA3A2C}body.trinh-chieu{--n:#8D3567}
+.khung{max-width:900px;margin:0 auto;padding:0 14px}
+.dau{position:sticky;top:0;z-index:20;background:var(--n);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.dau .khung{display:flex;align-items:center;gap:10px;min-height:54px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.dau h1{font-size:1.02rem;margin:0;flex:1 1 12em;line-height:1.3}
+.ve{color:#fff;text-decoration:none;font-size:1.4rem;padding:2px 8px}
+#cong-cu{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #E0A100;outline-offset:1px}
+#cong-cu button{background:rgba(255,255,255,.17);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:4px 11px;font-size:.88rem;min-height:34px}
+#cong-cu button[aria-pressed=true]{background:#fff;color:var(--n)}
+.dongho{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.15rem}
+.phan{font-size:1.05rem;margin:26px 0 8px;color:var(--n)}
+.cau{background:#fff;border:1px solid color-mix(in srgb,var(--m) 40%,#ddd);border-radius:14px;padding:12px 16px 14px;margin:12px 0;scroll-margin-top:80px}
+.cau header{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.so{font-weight:700;color:var(--n)}
+.muc{font-size:.76rem;border-radius:20px;padding:1px 10px;background:#eef;color:#334}
+.mN{background:#E3F4E6;color:#1D5A2A}.mH{background:#E3EEFB;color:#1E4B7E}.mV{background:#FDF0D8;color:#7A4B00}.mC{background:#FBE3E0;color:#8E261B}
+.hinh{display:block;text-align:center;margin:10px 0;overflow-x:auto}
+.hinh svg,.hinh img{max-width:100%;height:auto;display:inline-block;vertical-align:middle}
+.p .hinh{margin:0}
+.kem{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.kem>div:last-child{max-width:min(360px,44vw)}
+.giua{text-align:center}.cuon{display:block;overflow-x:auto;margin:10px 0}
+.bang{border-collapse:collapse;margin:0 auto}.bang td{border:1px solid #9aa;padding:4px 10px;text-align:center}
+.rieng{list-style:none}
+.pa{display:grid;gap:8px;margin-top:10px}.cot4{grid-template-columns:repeat(4,1fr)}.cot5{grid-template-columns:repeat(5,1fr)}.cot2{grid-template-columns:1fr 1fr}
+.p{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;color:inherit;border:1.5px solid #c9d3d6;border-radius:10px;padding:8px 12px;min-height:46px;min-width:0}
+.p>span{min-width:0;overflow-x:auto;overflow-y:hidden;flex:1}
+.p>b{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#eef2f3;font-size:.88rem}
+.p.chon,.nut2 .chon{border-color:var(--n);background:color-mix(in srgb,var(--n) 12%,#fff)}.p.chon>b{background:var(--n);color:#fff}
+.dung{border-color:#217A3A!important;background:#E4F5E8!important;color:#124a22!important}.sai{border-color:#B3261E!important;background:#FBE5E3!important;color:#7c1711!important}
+.y{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e3e8ea;padding:8px 0}.y>span:first-child{min-width:0;overflow-x:auto;overflow-y:hidden}
+.nut2{display:flex;gap:6px;flex:none}.nut2 button{border:1.5px solid #c9d3d6;background:#fff;color:inherit;border-radius:8px;min-width:58px;min-height:40px}
+.ngan{margin-top:10px}.ngan input{width:9em;font-size:1.1rem;padding:6px 10px;border:1.5px solid #9fb0b4;border-radius:8px;text-align:center}
+.tl{width:100%;margin-top:10px;border:1.5px solid #9fb0b4;border-radius:8px;padding:8px}
+.cc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cc button,.nutto{border:1.5px solid var(--n);color:var(--n);background:#fff;border-radius:8px;padding:5px 13px;font-size:.92rem;min-height:38px}
+.cc .kt,.nutto{background:var(--n);color:#fff}
+.bao{margin:8px 0 0;font-weight:600}.bao:empty{display:none}
+.lg{margin-top:10px;padding:10px 14px;border-radius:10px;background:#F6F8F2;border:1px solid #d9e0cc;overflow-x:auto}
+.loi-hinh{color:#B3261E}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.bangso{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.bangso button{min-width:40px;height:38px;border-radius:8px;border:1.5px solid #c9d3d6;background:#fff;color:inherit}.bangso .day{background:color-mix(in srgb,var(--n) 18%,#fff);border-color:var(--n)}.bangso .nay{outline:3px solid var(--n);outline-offset:1px}
+.bangso i{font-style:normal;align-self:center;font-weight:700;color:var(--n);margin:0 2px 0 6px}
+.dieu{display:flex;justify-content:space-between;gap:10px;margin:14px 0}
+.the{background:#fff;border-radius:14px;padding:18px;margin:18px 0;border:1px solid #d5dfe1}.the h2{margin-top:0}.the label{display:block;margin:10px 0;font-weight:600}.the input{display:block;width:100%;padding:9px 12px;border:1.5px solid #9fb0b4;border-radius:8px;font-weight:400;margin-top:4px}
+.diem{font-size:2rem;font-weight:800;color:var(--n);margin:.2em 0}
+footer{text-align:center;color:#566;font-size:.9rem;padding:20px 14px 34px}
+/* trình chiếu */
+body.trinh-chieu{--co:1.5;overflow:hidden;background:#fff}
+.trinh-chieu footer,.trinh-chieu .phan{display:none}
+.trinh-chieu #than{max-width:none;padding:0 3vw;height:calc(100dvh - 60px);overflow:auto;position:relative}
+.trinh-chieu .dau .khung{max-width:none}
+.trinh-chieu .cau{display:none;border:0;border-radius:0;font-size:calc(17px*var(--co));padding:12px 0 70px;max-width:1500px;margin:0 auto}
+.trinh-chieu .cau.nay{display:block}
+.trinh-chieu .cc button,.trinh-chieu .muc{font-size:1rem}
+.trinh-chieu .cc{position:relative;z-index:6}
+.trinh-chieu .p>b{width:1.7em;height:1.7em}
+#ve{position:absolute;left:0;top:0;z-index:5;pointer-events:none;touch-action:none}#ve.bat{pointer-events:auto;cursor:crosshair}
+@media(max-width:640px){body{font-size:16px}.cot4,.cot5{grid-template-columns:1fr 1fr}.cot2{grid-template-columns:1fr}.kem{grid-template-columns:1fr}.kem>div:last-child{max-width:100%}.y{flex-wrap:wrap}.cau{padding:10px 12px}.trinh-chieu .cau{font-size:calc(12.5px*var(--co))}}
+@media print{.dau,.cc,footer,.bangso,.dieu{display:none}.cau{break-inside:avoid;border:0}}
+/*giao-dien-den*/
+body{background:#101010}
+.dau{background:#000;border-bottom:3px solid var(--n)}
+.phan{color:#fff}
+.bangso i{color:#fff}
+footer{color:#BBB}
+body.trinh-chieu{background:#101010}
+.trinh-chieu .cau{background:#fff;border-radius:14px;padding:16px 20px 70px;margin-top:14px}
+.cau{overflow-x:auto}
+@media(max-width:640px){.bang td{padding:3px 5px;font-size:.84em}.p{font-size:.94em}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
+macros:{heva:['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.',1],hoac:['\\left[\\begin{aligned}#1\\end{aligned}\\right.',1],vv:['\\overrightarrow{#1}',1],vec:['\\overrightarrow{#1}',1],wideparen:['\\overset{\\frown}{#1}',1],parallelogram:'\\unicode{x25B1}'}},
+chtml:{mtextInheritFont:true},options:{ignoreHtmlClass:'khong-toan',enableMenu:true}};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body class="trinh-chieu">
+<header class="dau"><div class="khung"><a class="ve" href="../index.html" aria-label="Về danh sách đề">←</a><h1>TP. HỒ CHÍ MINH 2025–2026</h1><div id="cong-cu"></div></div></header>
+<main class="khung" id="than">
+<h2 class="phan">PHẦN I. Trả lời ngắn</h2>
+<section class="cau" id="c1" data-n="1" data-loai="sa" data-da="10"><header><span class="so">Câu 1</span></header><div class="de">Câu 1. Tìm số tự nhiên $n$ biết số $10083499^n$ có $27951$ ước số nguyên dương. (Nhập số tự nhiên $n$.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 1"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Phân tích $10083499 = 17^2 \cdot 23 \cdot 37 \cdot 41$ nên $10083499^n = 17^{2n}23^n37^n41^n$ có $(2n+1)(n+1)^3$ ước nguyên dương. Theo đề $(2n+1)(n+1)^3 = 27951$. Thử các ước của $27951$ được $n+1 = 11$ và $2n+1 = 21$, suy ra $n = 10$.</div></section>
+<section class="cau" id="c2" data-n="2" data-loai="sa" data-da="36,17"><header><span class="so">Câu 2</span></header><div class="de">Câu 2. Cho đa thức $P(x)$ có bậc bốn và thoả mãn $P(k) = \dfrac{7k^2}{k+1}$ với $k \in \{1;2;3;4;5\}$. Tính $P(6)$ (làm tròn đến 2 chữ số thập phân; nhập số thập phân với dấu phẩy, không ghi đơn vị).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="5" aria-label="Đáp số câu 2"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $Q(x) = (x+1)P(x) - 7x^2$. Khi đó $Q(x)$ có bậc năm và $Q(1) = Q(2) = \cdots = Q(5) = 0$ nên $Q(x) = c(x-1)(x-2)(x-3)(x-4)(x-5)$. Cho $x = -1$: $-7 = Q(-1) = -720c$ nên $c = \dfrac{7}{720}$. Vì vậy $Q(6) = \dfrac{7}{720} \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = \dfrac{7}{6}$. Mặt khác $Q(6) = 7P(6) - 252$ nên $P(6) = \dfrac{217}{6} \approx 36{,}17$.</div></section>
+<section class="cau" id="c3" data-n="3" data-loai="sa" data-da="68"><header><span class="so">Câu 3</span></header><div class="de">Câu 3. Tìm tất cả các số tự nhiên có hai chữ số $\overline{ab}$ biết $(\overline{ab})^5$ là số có 10 chữ số và chữ số hàng chục là $a$, chữ số hàng đơn vị là $b$. Biết có đúng 5 số như vậy; tìm số nhỏ nhất trong các số đó. (Nhập số có hai chữ số.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 3"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Gọi $m = \overline{ab}$ với $10 \le m \le 99$. Điều kiện hai chữ số cuối của $m^5$ không đổi là $m^5 \equiv m \pmod{100}$, đồng thời $m^5$ có 10 chữ số nên $10^9 \le m^5 &lt; 10^{10}$. Dùng bảng tính quét $m = 10, 11, \ldots, 99$ giữ các giá trị thoả cả hai điều kiện, số nhỏ nhất thu được là $68$ vì $68^5 = 1453933568$.</div></section>
+<section class="cau" id="c4" data-n="4" data-loai="sa" data-da="75"><header><span class="so">Câu 4</span></header><div class="de">Câu 3 (tiếp). Cho $\overline{ab}$ là số tự nhiên có hai chữ số sao cho $(\overline{ab})^5$ là số có 10 chữ số và chữ số hàng chục là $a$, chữ số hàng đơn vị là $b$ (dữ kiện Câu 3). Biết có đúng 5 số như vậy; tìm số thứ hai theo thứ tự tăng dần. (Nhập số có hai chữ số.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 4"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Quét $m = 10, 11, \ldots, 99$ với điều kiện $m^5 \equiv m \pmod{100}$ và $10^9 \le m^5 &lt; 10^{10}$ như ở ô trước, số thứ hai theo thứ tự tăng dần là $75$ vì $75^5 = 2373046875$.</div></section>
+<section class="cau" id="c5" data-n="5" data-loai="sa" data-da="76"><header><span class="so">Câu 5</span></header><div class="de">Câu 3 (tiếp). Cho $\overline{ab}$ là số tự nhiên có hai chữ số sao cho $(\overline{ab})^5$ là số có 10 chữ số và chữ số hàng chục là $a$, chữ số hàng đơn vị là $b$ (dữ kiện Câu 3). Biết có đúng 5 số như vậy; tìm số thứ ba theo thứ tự tăng dần. (Nhập số có hai chữ số.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 5"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Quét $m = 10, 11, \ldots, 99$ với điều kiện $m^5 \equiv m \pmod{100}$ và $10^9 \le m^5 &lt; 10^{10}$ như ở ô đầu Câu 3, số thứ ba theo thứ tự tăng dần là $76$ vì $76^5 = 2535525376$.</div></section>
+<section class="cau" id="c6" data-n="6" data-loai="sa" data-da="93"><header><span class="so">Câu 6</span></header><div class="de">Câu 3 (tiếp). Cho $\overline{ab}$ là số tự nhiên có hai chữ số sao cho $(\overline{ab})^5$ là số có 10 chữ số và chữ số hàng chục là $a$, chữ số hàng đơn vị là $b$ (dữ kiện Câu 3). Biết có đúng 5 số như vậy; tìm số thứ tư theo thứ tự tăng dần. (Nhập số có hai chữ số.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 6"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Quét $m = 10, 11, \ldots, 99$ với điều kiện $m^5 \equiv m \pmod{100}$ và $10^9 \le m^5 &lt; 10^{10}$ như ở ô đầu Câu 3, số thứ tư theo thứ tự tăng dần là $93$ vì $93^5 = 6956883693$.</div></section>
+<section class="cau" id="c7" data-n="7" data-loai="sa" data-da="99"><header><span class="so">Câu 7</span></header><div class="de">Câu 3 (tiếp). Cho $\overline{ab}$ là số tự nhiên có hai chữ số sao cho $(\overline{ab})^5$ là số có 10 chữ số và chữ số hàng chục là $a$, chữ số hàng đơn vị là $b$ (dữ kiện Câu 3). Biết có đúng 5 số như vậy; tìm số lớn nhất trong các số đó. (Nhập số có hai chữ số.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 7"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Quét $m = 10, 11, \ldots, 99$ với điều kiện $m^5 \equiv m \pmod{100}$ và $10^9 \le m^5 &lt; 10^{10}$ như ở ô đầu Câu 3, số lớn nhất là $99$ vì $99^5 = 9509900499$. Vậy năm số cần tìm là $68; 75; 76; 93; 99$.</div></section>
+<section class="cau" id="c8" data-n="8" data-loai="sa" data-da="2,05"><header><span class="so">Câu 8</span></header><div class="de">Câu 4. Trong hình dưới đây, sáu nửa hình tròn nằm bên trong một hình lục giác đều cạnh $2$ cm sao cho các cạnh của hình lục giác là đường kính của các nửa hình tròn đó. Tính gần đúng chính xác đến hàng phần trăm diện tích của vùng được tô màu đậm (phần ở bên trong hình lục giác nhưng bên ngoài tất cả các nửa hình tròn). (Nhập số thập phân với dấu phẩy, không ghi đơn vị.)
+<div class="giua">
+<span class="hinh"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Hình vẽ" style="width:11.79em" viewBox="0 0 129.12 148.11">
+<defs>
+<clipPath id="hd2323be1c7-clip-0">
+<path clip-rule="nonzero" d="M 53 0.0585938 L 128.246094 0.0585938 L 128.246094 62 L 53 62 Z M 53 0.0585938 "/>
+</clipPath>
+<clipPath id="hd2323be1c7-clip-1">
+<path clip-rule="nonzero" d="M 84 32 L 128.246094 32 L 128.246094 115 L 84 115 Z M 84 32 "/>
+</clipPath>
+<clipPath id="hd2323be1c7-clip-2">
+<path clip-rule="nonzero" d="M 53 85 L 128.246094 85 L 128.246094 147.167969 L 53 147.167969 Z M 53 85 "/>
+</clipPath>
+<clipPath id="hd2323be1c7-clip-3">
+<path clip-rule="nonzero" d="M 0 85 L 75 85 L 75 147.167969 L 0 147.167969 Z M 0 85 "/>
+</clipPath>
+<clipPath id="hd2323be1c7-clip-4">
+<path clip-rule="nonzero" d="M 0 0.0585938 L 75 0.0585938 L 75 62 L 0 62 Z M 0 0.0585938 "/>
+</clipPath>
+<clipPath id="hd2323be1c7-clip-5">
+<path clip-rule="nonzero" d="M 0 0.0585938 L 128.246094 0.0585938 L 128.246094 147.167969 L 0 147.167969 Z M 0 0.0585938 "/>
+</clipPath>
+</defs>
+<path fill-rule="nonzero" fill="rgb(100%, 0%, 0%)" fill-opacity="1" d="M 64.121094 3.226562 L 125.082031 38.417969 L 125.082031 108.808594 L 64.121094 144 L 3.164062 108.808594 L 3.164062 38.417969 Z M 64.121094 3.226562 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 64.121094 3.226562 C 54.40625 20.058594 60.171875 41.582031 77.003906 51.300781 C 93.835938 61.019531 115.363281 55.25 125.082031 38.417969 Z M 64.121094 3.226562 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 125.082031 38.417969 C 105.644531 38.417969 89.886719 54.175781 89.886719 73.613281 C 89.886719 93.050781 105.644531 108.804688 125.082031 108.804688 Z M 125.082031 38.417969 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 125.082031 108.808594 C 115.363281 91.972656 93.835938 86.207031 77.003906 95.925781 C 60.171875 105.644531 54.40625 127.167969 64.125 144 Z M 125.082031 108.808594 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 64.121094 144 C 73.839844 127.167969 68.074219 105.644531 51.242188 95.925781 C 34.410156 86.207031 12.882812 91.972656 3.164062 108.808594 Z M 64.121094 144 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 3.164062 108.808594 C 22.601562 108.808594 38.359375 93.050781 38.359375 73.613281 C 38.359375 54.175781 22.601562 38.417969 3.164062 38.417969 Z M 3.164062 108.808594 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 3.164062 38.417969 C 12.882812 55.25 34.410156 61.019531 51.242188 51.300781 C 68.074219 41.582031 73.839844 20.058594 64.121094 3.226562 Z M 3.164062 38.417969 "/>
+<g clip-path="url(#hd2323be1c7-clip-0)">
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(34.999084%, 34.999084%, 34.999084%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00189756 70.866159 C -9.782952 53.919411 -3.978032 32.249284 12.968716 22.464297 C 29.915464 12.67931 51.589524 18.488163 61.374511 35.434911 " transform="matrix(0.993231, 0, 0, -0.993231, 64.122978, 73.613012)"/>
+</g>
+<g clip-path="url(#hd2323be1c7-clip-1)">
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(34.999084%, 34.999084%, 34.999084%)" stroke-opacity="1" stroke-miterlimit="10" d="M 61.374511 35.434911 C 41.804537 35.434911 25.93933 19.569703 25.93933 -0.000270775 C 25.93933 -19.570244 41.804537 -35.431519 61.374511 -35.431519 " transform="matrix(0.993231, 0, 0, -0.993231, 64.122978, 73.613012)"/>
+</g>
+<g clip-path="url(#hd2323be1c7-clip-2)">
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(34.999084%, 34.999084%, 34.999084%)" stroke-opacity="1" stroke-miterlimit="10" d="M 61.374511 -35.435452 C 51.589524 -18.484772 29.915464 -12.679852 12.968716 -22.464839 C -3.978032 -32.249825 -9.782952 -53.919953 0.00203532 -70.866701 " transform="matrix(0.993231, 0, 0, -0.993231, 64.122978, 73.613012)"/>
+</g>
+<g clip-path="url(#hd2323be1c7-clip-3)">
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(34.999084%, 34.999084%, 34.999084%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00189756 -70.866701 C 9.783089 -53.919953 3.978169 -32.249825 -12.968578 -22.464839 C -29.915326 -12.679852 -51.589386 -18.484772 -61.374373 -35.435452 " transform="matrix(0.993231, 0, 0, -0.993231, 64.122978, 73.613012)"/>
+</g>
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(34.999084%, 34.999084%, 34.999084%)" stroke-opacity="1" stroke-miterlimit="10" d="M -61.374373 -35.435452 C -41.8044 -35.435452 -25.939192 -19.570244 -25.939192 -0.000270775 C -25.939192 19.569703 -41.8044 35.434911 -61.374373 35.434911 " transform="matrix(0.993231, 0, 0, -0.993231, 64.122978, 73.613012)"/>
+<g clip-path="url(#hd2323be1c7-clip-4)">
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(34.999084%, 34.999084%, 34.999084%)" stroke-opacity="1" stroke-miterlimit="10" d="M -61.374373 35.434911 C -51.589386 18.488163 -29.915326 12.67931 -12.968578 22.464297 C 3.978169 32.249284 9.783089 53.919411 -0.00189756 70.866159 " transform="matrix(0.993231, 0, 0, -0.993231, 64.122978, 73.613012)"/>
+</g>
+<g clip-path="url(#hd2323be1c7-clip-5)">
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(34.999084%, 34.999084%, 34.999084%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00189756 70.866159 L 61.374511 35.434911 L 61.374511 -35.435452 L -0.00189756 -70.866701 L -61.374373 -35.435452 L -61.374373 35.434911 Z M -0.00189756 70.866159 " transform="matrix(0.993231, 0, 0, -0.993231, 64.122978, 73.613012)"/>
+</g>
+</svg>
+</span>
+</div></div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 8"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Diện tích lục giác đều cạnh $2$ là $6 \cdot \dfrac{2^2\sqrt{3}}{4} = 6\sqrt{3}$. Mỗi nửa hình tròn có bán kính $1$ nên tổng diện tích sáu nửa hình tròn là $6 \cdot \dfrac{\pi}{2} = 3\pi$. Hai nửa hình tròn kề nhau giao nhau tại một hình viên phân kép; khoảng cách hai tâm là $\sqrt{3}$ nên diện tích phần giao là $S_g = 2\arccos\dfrac{\sqrt{3}}{2} - \dfrac{\sqrt{3}}{2} = \dfrac{\pi}{3} - \dfrac{\sqrt{3}}{2}$. Có 6 phần giao như vậy và chúng không chồng lấn nhau nên diện tích hợp của sáu nửa hình tròn là $3\pi - 6S_g = \pi + 3\sqrt{3}$. Vậy diện tích phần tô đậm là $S = 6\sqrt{3} - (\pi + 3\sqrt{3}) = 3\sqrt{3} - \pi \approx 2{,}05$ cm$^2$.</div></section>
+<section class="cau" id="c9" data-n="9" data-loai="sa" data-da="1,29"><header><span class="so">Câu 9</span></header><div class="de">Câu 5. Cho tam giác $ABC$ có $AB = 5{,}8$; $BC = 7{,}9$; $AC = 6{,}7$. $BH$ là đường cao. Trên cạnh $BC$ lấy điểm $M$ sao cho $MB = 2MC$. Gọi $I$ là giao điểm của $AM$ và $BH$. Tính $IA$ (làm tròn đến 2 chữ số thập phân; nhập số thập phân với dấu phẩy, không ghi đơn vị).
+<div class="giua">
+<span class="hinh"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Hình vẽ" style="width:17.94em" viewBox="0 0 196.39 169.98">
+<defs>
+<g>
+<g id="h94fbd04a20-glyph-0-0">
+<path d="M 1.78125 -1.140625 C 1.375 -0.484375 1 -0.34375 0.5625 -0.3125 C 0.4375 -0.296875 0.34375 -0.296875 0.34375 -0.109375 C 0.34375 -0.046875 0.390625 0 0.484375 0 C 0.75 0 1.046875 -0.03125 1.328125 -0.03125 C 1.65625 -0.03125 2 0 2.328125 0 C 2.390625 0 2.515625 0 2.515625 -0.1875 C 2.515625 -0.296875 2.421875 -0.3125 2.359375 -0.3125 C 2.125 -0.328125 1.890625 -0.40625 1.890625 -0.65625 C 1.890625 -0.78125 1.953125 -0.890625 2.03125 -1.03125 L 2.78125 -2.296875 L 5.28125 -2.296875 C 5.296875 -2.09375 5.4375 -0.734375 5.4375 -0.640625 C 5.4375 -0.34375 4.921875 -0.3125 4.71875 -0.3125 C 4.578125 -0.3125 4.484375 -0.3125 4.484375 -0.109375 C 4.484375 0 4.59375 0 4.625 0 C 5.03125 0 5.453125 -0.03125 5.859375 -0.03125 C 6.109375 -0.03125 6.734375 0 6.984375 0 C 7.046875 0 7.171875 0 7.171875 -0.203125 C 7.171875 -0.3125 7.0625 -0.3125 6.9375 -0.3125 C 6.3125 -0.3125 6.3125 -0.375 6.296875 -0.671875 L 5.6875 -6.875 C 5.671875 -7.078125 5.671875 -7.109375 5.5 -7.109375 C 5.34375 -7.109375 5.296875 -7.046875 5.234375 -6.953125 Z M 2.96875 -2.609375 L 4.921875 -5.890625 L 5.25 -2.609375 Z M 2.96875 -2.609375 "/>
+</g>
+<g id="h94fbd04a20-glyph-0-1">
+<path d="M 1.59375 -0.78125 C 1.484375 -0.390625 1.46875 -0.3125 0.6875 -0.3125 C 0.515625 -0.3125 0.421875 -0.3125 0.421875 -0.109375 C 0.421875 0 0.5 0 0.6875 0 L 4.234375 0 C 5.796875 0 6.96875 -1.171875 6.96875 -2.140625 C 6.96875 -2.859375 6.40625 -3.4375 5.4375 -3.546875 C 6.46875 -3.734375 7.515625 -4.46875 7.515625 -5.421875 C 7.515625 -6.15625 6.859375 -6.78125 5.671875 -6.78125 L 2.328125 -6.78125 C 2.140625 -6.78125 2.03125 -6.78125 2.03125 -6.59375 C 2.03125 -6.484375 2.125 -6.484375 2.3125 -6.484375 C 2.328125 -6.484375 2.53125 -6.484375 2.6875 -6.453125 C 2.875 -6.4375 2.96875 -6.421875 2.96875 -6.296875 C 2.96875 -6.265625 2.953125 -6.234375 2.921875 -6.109375 Z M 3.09375 -3.640625 L 3.703125 -6.109375 C 3.796875 -6.453125 3.8125 -6.484375 4.25 -6.484375 L 5.53125 -6.484375 C 6.40625 -6.484375 6.609375 -5.890625 6.609375 -5.453125 C 6.609375 -4.578125 5.75 -3.640625 4.546875 -3.640625 Z M 2.640625 -0.3125 C 2.5 -0.3125 2.484375 -0.3125 2.421875 -0.3125 C 2.328125 -0.328125 2.296875 -0.34375 2.296875 -0.421875 C 2.296875 -0.453125 2.296875 -0.46875 2.34375 -0.640625 L 3.03125 -3.421875 L 4.90625 -3.421875 C 5.859375 -3.421875 6.046875 -2.6875 6.046875 -2.25 C 6.046875 -1.265625 5.171875 -0.3125 4 -0.3125 Z M 2.640625 -0.3125 "/>
+</g>
+<g id="h94fbd04a20-glyph-0-2">
+<path d="M 7.546875 -6.90625 C 7.546875 -6.9375 7.53125 -7 7.4375 -7 C 7.40625 -7 7.40625 -7 7.296875 -6.890625 L 6.59375 -6.125 C 6.515625 -6.265625 6.046875 -7 4.953125 -7 C 2.734375 -7 0.5 -4.8125 0.5 -2.5 C 0.5 -0.859375 1.671875 0.21875 3.1875 0.21875 C 4.046875 0.21875 4.8125 -0.171875 5.34375 -0.640625 C 6.265625 -1.453125 6.421875 -2.359375 6.421875 -2.390625 C 6.421875 -2.484375 6.328125 -2.484375 6.3125 -2.484375 C 6.25 -2.484375 6.203125 -2.46875 6.1875 -2.390625 C 6.09375 -2.09375 5.859375 -1.390625 5.171875 -0.8125 C 4.484375 -0.265625 3.859375 -0.09375 3.34375 -0.09375 C 2.453125 -0.09375 1.40625 -0.609375 1.40625 -2.15625 C 1.40625 -2.71875 1.609375 -4.328125 2.609375 -5.5 C 3.203125 -6.203125 4.140625 -6.703125 5.03125 -6.703125 C 6.046875 -6.703125 6.625 -5.9375 6.625 -4.78125 C 6.625 -4.375 6.59375 -4.375 6.59375 -4.265625 C 6.59375 -4.171875 6.703125 -4.171875 6.75 -4.171875 C 6.875 -4.171875 6.875 -4.1875 6.921875 -4.375 Z M 7.546875 -6.90625 "/>
+</g>
+<g id="h94fbd04a20-glyph-0-3">
+<path d="M 7.578125 -6.015625 C 7.671875 -6.375 7.6875 -6.484375 8.421875 -6.484375 C 8.671875 -6.484375 8.75 -6.484375 8.75 -6.671875 C 8.75 -6.78125 8.640625 -6.78125 8.609375 -6.78125 C 8.34375 -6.78125 7.625 -6.75 7.34375 -6.75 C 7.0625 -6.75 6.34375 -6.78125 6.0625 -6.78125 C 5.984375 -6.78125 5.875 -6.78125 5.875 -6.59375 C 5.875 -6.484375 5.96875 -6.484375 6.15625 -6.484375 C 6.171875 -6.484375 6.359375 -6.484375 6.53125 -6.453125 C 6.703125 -6.4375 6.796875 -6.421875 6.796875 -6.296875 C 6.796875 -6.265625 6.78125 -6.234375 6.75 -6.109375 L 6.15625 -3.6875 L 3.125 -3.6875 L 3.71875 -6.015625 C 3.8125 -6.375 3.828125 -6.484375 4.546875 -6.484375 C 4.8125 -6.484375 4.890625 -6.484375 4.890625 -6.671875 C 4.890625 -6.78125 4.78125 -6.78125 4.75 -6.78125 C 4.46875 -6.78125 3.75 -6.75 3.484375 -6.75 C 3.1875 -6.75 2.484375 -6.78125 2.203125 -6.78125 C 2.109375 -6.78125 2 -6.78125 2 -6.59375 C 2 -6.484375 2.09375 -6.484375 2.28125 -6.484375 C 2.3125 -6.484375 2.5 -6.484375 2.65625 -6.453125 C 2.84375 -6.4375 2.9375 -6.421875 2.9375 -6.296875 C 2.9375 -6.265625 2.921875 -6.234375 2.890625 -6.109375 L 1.5625 -0.78125 C 1.453125 -0.390625 1.4375 -0.3125 0.65625 -0.3125 C 0.484375 -0.3125 0.390625 -0.3125 0.390625 -0.109375 C 0.390625 0 0.5 0 0.53125 0 C 0.8125 0 1.515625 -0.03125 1.78125 -0.03125 C 2 -0.03125 2.21875 -0.015625 2.421875 -0.015625 C 2.640625 -0.015625 2.859375 0 3.078125 0 C 3.15625 0 3.265625 0 3.265625 -0.203125 C 3.265625 -0.3125 3.1875 -0.3125 2.984375 -0.3125 C 2.625 -0.3125 2.34375 -0.3125 2.34375 -0.484375 C 2.34375 -0.546875 2.359375 -0.59375 2.375 -0.65625 L 3.046875 -3.375 L 6.078125 -3.375 C 5.671875 -1.734375 5.4375 -0.78125 5.390625 -0.640625 C 5.296875 -0.3125 5.109375 -0.3125 4.484375 -0.3125 C 4.34375 -0.3125 4.25 -0.3125 4.25 -0.109375 C 4.25 0 4.375 0 4.390625 0 C 4.671875 0 5.375 -0.03125 5.65625 -0.03125 C 5.859375 -0.03125 6.078125 -0.015625 6.296875 -0.015625 C 6.515625 -0.015625 6.734375 0 6.9375 0 C 7.015625 0 7.140625 0 7.140625 -0.203125 C 7.140625 -0.3125 7.046875 -0.3125 6.859375 -0.3125 C 6.484375 -0.3125 6.21875 -0.3125 6.21875 -0.484375 C 6.21875 -0.546875 6.234375 -0.59375 6.234375 -0.65625 Z M 7.578125 -6.015625 "/>
+</g>
+<g id="h94fbd04a20-glyph-0-4">
+<path d="M 9.203125 -6.015625 C 9.296875 -6.375 9.3125 -6.484375 10.0625 -6.484375 C 10.28125 -6.484375 10.375 -6.484375 10.375 -6.671875 C 10.375 -6.78125 10.28125 -6.78125 10.109375 -6.78125 L 8.796875 -6.78125 C 8.53125 -6.78125 8.53125 -6.78125 8.40625 -6.59375 L 4.78125 -0.9375 L 4 -6.5625 C 3.96875 -6.78125 3.953125 -6.78125 3.703125 -6.78125 L 2.328125 -6.78125 C 2.140625 -6.78125 2.03125 -6.78125 2.03125 -6.59375 C 2.03125 -6.484375 2.125 -6.484375 2.328125 -6.484375 C 2.453125 -6.484375 2.640625 -6.46875 2.75 -6.453125 C 2.90625 -6.4375 2.96875 -6.40625 2.96875 -6.296875 C 2.96875 -6.265625 2.96875 -6.234375 2.9375 -6.109375 L 1.671875 -1.046875 C 1.5625 -0.65625 1.40625 -0.34375 0.59375 -0.3125 C 0.546875 -0.3125 0.421875 -0.296875 0.421875 -0.125 C 0.421875 -0.03125 0.484375 0 0.5625 0 C 0.875 0 1.21875 -0.03125 1.546875 -0.03125 C 1.890625 -0.03125 2.25 0 2.578125 0 C 2.625 0 2.75 0 2.75 -0.203125 C 2.75 -0.3125 2.640625 -0.3125 2.578125 -0.3125 C 2 -0.3125 1.890625 -0.515625 1.890625 -0.75 C 1.890625 -0.8125 1.90625 -0.859375 1.9375 -0.96875 L 3.296875 -6.390625 L 4.15625 -0.234375 C 4.171875 -0.109375 4.1875 0 4.296875 0 C 4.40625 0 4.46875 -0.109375 4.515625 -0.171875 L 8.53125 -6.46875 L 8.546875 -6.46875 L 7.125 -0.78125 C 7.03125 -0.390625 7 -0.3125 6.21875 -0.3125 C 6.046875 -0.3125 5.9375 -0.3125 5.9375 -0.125 C 5.9375 0 6.0625 0 6.09375 0 C 6.375 0 7.046875 -0.03125 7.328125 -0.03125 C 7.734375 -0.03125 8.15625 0 8.5625 0 C 8.625 0 8.75 0 8.75 -0.203125 C 8.75 -0.3125 8.671875 -0.3125 8.484375 -0.3125 C 8.109375 -0.3125 7.828125 -0.3125 7.828125 -0.484375 C 7.828125 -0.53125 7.828125 -0.546875 7.875 -0.71875 Z M 9.203125 -6.015625 "/>
+</g>
+<g id="h94fbd04a20-glyph-0-5">
+<path d="M 3.71875 -6.015625 C 3.8125 -6.375 3.828125 -6.484375 4.625 -6.484375 C 4.859375 -6.484375 4.9375 -6.484375 4.9375 -6.671875 C 4.9375 -6.78125 4.828125 -6.78125 4.796875 -6.78125 C 4.5 -6.78125 3.765625 -6.75 3.484375 -6.75 C 3.1875 -6.75 2.453125 -6.78125 2.15625 -6.78125 C 2.09375 -6.78125 1.953125 -6.78125 1.953125 -6.59375 C 1.953125 -6.484375 2.046875 -6.484375 2.234375 -6.484375 C 2.65625 -6.484375 2.921875 -6.484375 2.921875 -6.296875 C 2.921875 -6.234375 2.921875 -6.21875 2.90625 -6.125 L 1.5625 -0.78125 C 1.46875 -0.40625 1.4375 -0.3125 0.65625 -0.3125 C 0.421875 -0.3125 0.34375 -0.3125 0.34375 -0.109375 C 0.34375 0 0.453125 0 0.484375 0 C 0.78125 0 1.5 -0.03125 1.78125 -0.03125 C 2.09375 -0.03125 2.828125 0 3.125 0 C 3.203125 0 3.3125 0 3.3125 -0.1875 C 3.3125 -0.3125 3.234375 -0.3125 3.015625 -0.3125 C 2.84375 -0.3125 2.796875 -0.3125 2.59375 -0.328125 C 2.390625 -0.34375 2.34375 -0.390625 2.34375 -0.5 C 2.34375 -0.578125 2.359375 -0.65625 2.390625 -0.71875 Z M 3.71875 -6.015625 "/>
+</g>
+</g>
+</defs>
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00133877 0.000286681 L 28.986859 136.708753 L 161.428207 0.000286681 Z M -0.00133877 0.000286681 " transform="matrix(0.996904, 0, 0, -0.996904, 17.247428, 153.12138)"/>
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 28.986859 136.708753 L 28.986859 0.000286681 " transform="matrix(0.996904, 0, 0, -0.996904, 17.247428, 153.12138)"/>
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00133877 0.000286681 L 117.287621 45.563245 " transform="matrix(0.996904, 0, 0, -0.996904, 17.247428, 153.12138)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 47.15625 141.90625 C 47.15625 141.34375 46.703125 140.890625 46.144531 140.890625 C 45.582031 140.890625 45.128906 141.34375 45.128906 141.90625 C 45.128906 142.464844 45.582031 142.917969 46.144531 142.917969 C 46.703125 142.917969 47.15625 142.464844 47.15625 141.90625 Z M 47.15625 141.90625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 135.1875 107.699219 C 135.1875 107.140625 134.730469 106.6875 134.171875 106.6875 C 133.613281 106.6875 133.160156 107.140625 133.160156 107.699219 C 133.160156 108.261719 133.613281 108.714844 134.171875 108.714844 C 134.730469 108.714844 135.1875 108.261719 135.1875 107.699219 Z M 135.1875 107.699219 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h94fbd04a20-glyph-0-0" x="6.289465" y="163.417399"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h94fbd04a20-glyph-0-1" x="42.12715" y="13.327588"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h94fbd04a20-glyph-0-2" x="181.684676" y="163.417399"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h94fbd04a20-glyph-0-3" x="41.610754" y="163.417399"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h94fbd04a20-glyph-0-4" x="137.681353" y="111.09392"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h94fbd04a20-glyph-0-5" x="37.488558" y="145.29768"/>
+</g>
+</svg>
+</span>
+</div></div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 9"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $A(0;0)$, $C(6{,}7;0)$, $B(p;q)$. Từ $AB = 5{,}8$ và $BC = 7{,}9$ suy ra $p = \dfrac{AB^2 + AC^2 - BC^2}{2AC} \approx 1{,}202985075$ và $q = \sqrt{AB^2 - p^2} \approx 5{,}673872303$. Vì $MB = 2MC$ nên $M = \dfrac{B + 2C}{3} \approx (4{,}867661692; 1{,}891290768)$. Đường cao $BH$ có phương trình $x = p$, giao với $AM$ cho $I \approx (1{,}202985075; 0{,}467410167)$. Do đó $IA \approx 1{,}2906 \approx 1{,}29$.</div></section>
+<section class="cau" id="c10" data-n="10" data-loai="sa" data-da="5,21"><header><span class="so">Câu 10</span></header><div class="de">Câu 5 (tiếp). Cho tam giác $ABC$ có $AB = 5{,}8$; $BC = 7{,}9$; $AC = 6{,}7$. $BH$ là đường cao. Trên cạnh $BC$ lấy điểm $M$ sao cho $MB = 2MC$. Gọi $I$ là giao điểm của $AM$ và $BH$ (dữ kiện Câu 5). Tính $IB$ (làm tròn đến 2 chữ số thập phân; nhập số thập phân với dấu phẩy, không ghi đơn vị).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 10"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt hệ tọa độ như ở ô $IA$: $B \approx (1{,}202985075; 5{,}673872303)$ và $I \approx (1{,}202985075; 0{,}467410167)$ có cùng hoành độ nên $IB \approx 5{,}673872303 - 0{,}467410167 \approx 5{,}2065 \approx 5{,}21$.</div></section>
+<section class="cau" id="c11" data-n="11" data-loai="sa" data-da="2,83"><header><span class="so">Câu 11</span></header><div class="de">Câu 5 (tiếp). Cho tam giác $ABC$ có $AB = 5{,}8$; $BC = 7{,}9$; $AC = 6{,}7$. $BH$ là đường cao. Trên cạnh $BC$ lấy điểm $M$ sao cho $MB = 2MC$. Gọi $I$ là giao điểm của $AM$ và $BH$ (dữ kiện Câu 5). Tính bán kính đường tròn ngoại tiếp tam giác $IBM$ (làm tròn đến 2 chữ số thập phân; nhập số thập phân với dấu phẩy, không ghi đơn vị).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 11"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Với tọa độ ở ô $IA$ ta có $IB \approx 5{,}2065$, $IM \approx 3{,}9316$, $BM = \dfrac{2}{3}BC \approx 5{,}2667$ và diện tích $S_{IBM} \approx 9{,}54$. Bán kính đường tròn ngoại tiếp tam giác $IBM$ là $R = \dfrac{IB \cdot IM \cdot BM}{4S_{IBM}} \approx 2{,}8251 \approx 2{,}83$.</div></section>
+<section class="cau" id="c12" data-n="12" data-loai="sa" data-da="811"><header><span class="so">Câu 12</span></header><div class="de">Câu 6. Tìm số dư trong phép chia số $A = \underbrace{111\ldots111}_{2026 \text{ chữ số } 1}$ cho $2025$. (Nhập số nguyên là số dư.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 12"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Vì $2025 = 81 \cdot 25$ với $\gcd(81,25) = 1$ nên xét hai môđun. Hai chữ số cuối của $A$ là $11$ nên $A \equiv 11 \pmod{25}$. Mặt khác $10^9 \equiv 1 \pmod{81}$ và $2026 = 225 \cdot 9 + 1$ nên chia tổng $A = 1 + 10 + \cdots + 10^{2025}$ thành $225$ khối $9$ số hạng và một số hạng cuối: $A \equiv 225(1 + 10 + \cdots + 10^8) + 1 \pmod{81}$. Mà $1 + 10 + \cdots + 10^8 \equiv 9 \pmod{81}$ nên $A \equiv 1 \pmod{81}$. Giải hệ $A \equiv 1 \pmod{81}$, $A \equiv 11 \pmod{25}$ được $A \equiv 811 \pmod{2025}$, vậy số dư là $811$.</div></section>
+<section class="cau" id="c13" data-n="13" data-loai="sa" data-da="-48774"><header><span class="so">Câu 13</span></header><div class="de">Câu 7. Cho đa thức bậc ba $P(x)$ với hệ số nguyên nhận $x = \dfrac{4 + \sqrt[3]{2}}{3}$ là một nghiệm. Tính $P(11)$ biết $P(1) = 6$. (Nhập số nguyên, có dấu trừ nếu âm.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="6" aria-label="Đáp số câu 13"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $\alpha = \dfrac{4 + \sqrt[3]{2}}{3}$. Từ $3\alpha - 4 = \sqrt[3]{2}$ suy ra $(3\alpha - 4)^3 = 2$ nên $\alpha$ là nghiệm của đa thức nguyên tối giản $m(x) = 9x^3 - 36x^2 + 48x - 22$. Vì $P(x)$ có bậc ba, hệ số nguyên và nhận $\alpha$ làm nghiệm nên $P(x) = k \cdot m(x)$ với $k$ nguyên. Mà $m(1) = -1$ và $P(1) = 6$ nên $k = -6$. Do đó $P(11) = -6\left(9 \cdot 11^3 - 36 \cdot 11^2 + 48 \cdot 11 - 22\right) = -48774$.</div></section>
+<section class="cau" id="c14" data-n="14" data-loai="sa" data-da="48"><header><span class="so">Câu 14</span></header><div class="de">Câu 8. Có bao nhiêu ước nguyên dương của số $22667788321875$ chia cho $3$ dư $2$? (Nhập số nguyên là số ước.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 14"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Phân tích $22667788321875 = 3^3 \cdot 5^5 \cdot 19 \cdot 31 \cdot 439 \cdot 1039$. Ước chia cho $3$ dư $2$ không chứa thừa số $3$. Các số $19, 31, 439, 1039$ đều đồng dư $1 \pmod 3$, còn $5 \equiv -1 \pmod 3$ nên số mũ của $5$ phải lẻ: $1, 3, 5$, có $3$ cách. Bốn thừa số nguyên tố còn lại có số mũ $0$ hoặc $1$, có $2^4 = 16$ cách. Vậy số ước cần tìm là $3 \cdot 16 = 48$.</div></section>
+<section class="cau" id="c15" data-n="15" data-loai="sa" data-da="21,21"><header><span class="so">Câu 15</span></header><div class="de">Câu 9. Cho tam giác $ABC$ và một điểm $M$ nằm bên trong tam giác. Qua $M$ kẻ ba đường thẳng lần lượt song song với ba cạnh của tam giác, chúng chia tam giác $ABC$ thành 3 tam giác nhỏ và 3 hình bình hành. Biết diện tích của ba hình bình hành lần lượt là $H_1 = 4{,}2$ cm$^2$, $H_2 = 3{,}5$ cm$^2$, $H_3 = 6{,}1$ cm$^2$. Tính gần đúng chính xác đến hàng phần trăm diện tích của tam giác $ABC$. (Nhập số thập phân với dấu phẩy, không ghi đơn vị.)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="5" aria-label="Đáp số câu 15"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Gọi $S$ là diện tích tam giác $ABC$ và $\alpha, \beta, \gamma$ là ba tỉ số chiều cao tương ứng, với $\alpha + \beta + \gamma = 1$. Diện tích ba hình bình hành có dạng $H_1 = 2S\beta\gamma$, $H_2 = 2S\gamma\alpha$, $H_3 = 2S\alpha\beta$. Suy ra $\sqrt{\dfrac{H_2H_3}{H_1}} = \alpha\sqrt{2S}$ và tương tự cho $\beta, \gamma$; cộng ba đẳng thức được $\sqrt{2S} = \sqrt{\dfrac{H_2H_3}{H_1}} + \sqrt{\dfrac{H_3H_1}{H_2}} + \sqrt{\dfrac{H_1H_2}{H_3}}$. Do đó $S = \dfrac{1}{2}\left(\sqrt{\dfrac{H_2H_3}{H_1}} + \sqrt{\dfrac{H_3H_1}{H_2}} + \sqrt{\dfrac{H_1H_2}{H_3}}\right)^2$. Thay $H_1 = 4{,}2$, $H_2 = 3{,}5$, $H_3 = 6{,}1$ được $S \approx 21{,}2066 \approx 21{,}21$ cm$^2$.</div></section>
+<section class="cau" id="c16" data-n="16" data-loai="sa" data-da="14926947172"><header><span class="so">Câu 16</span></header><div class="de">Câu 10. Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$. Tính $u_{20}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="11" aria-label="Đáp số câu 16"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Dùng bảng tính với cột $A$ là $n$, cột $B$ là $u_n$: nhập $(A1,B1) = (1,1)$, $(A2,B2) = (2,2)$, $(A3,B3) = (3,3)$; tại dòng $4$ nhập $A4 = A3 + 1$ và $B4 = 2B3 + 3B2 + B1 + 2A4^3$ rồi điền xuống. Theo công thức truy hồi $u_{20} = 2u_{19} + 3u_{18} + u_{17} + 2 \cdot 20^3 = 14926947172$.</div></section>
+<section class="cau" id="c17" data-n="17" data-loai="sa" data-da="45968969680"><header><span class="so">Câu 17</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{21}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="11" aria-label="Đáp số câu 17"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{21} = 2u_{20} + 3u_{19} + u_{18} + 2 \cdot 21^3 = 45968969680$.</div></section>
+<section class="cau" id="c18" data-n="18" data-loai="sa" data-da="141565847571"><header><span class="so">Câu 18</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{22}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="12" aria-label="Đáp số câu 18"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{22} = 2u_{21} + 3u_{20} + u_{19} + 2 \cdot 22^3 = 141565847571$.</div></section>
+<section class="cau" id="c19" data-n="19" data-loai="sa" data-da="435965575688"><header><span class="so">Câu 19</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{23}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="12" aria-label="Đáp số câu 19"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{23} = 2u_{22} + 3u_{21} + u_{20} + 2 \cdot 23^3 = 435965575688$.</div></section>
+<section class="cau" id="c20" data-n="20" data-loai="sa" data-da="1342597691417"><header><span class="so">Câu 20</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{24}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="13" aria-label="Đáp số câu 20"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{24} = 2u_{23} + 3u_{22} + u_{21} + 2 \cdot 24^3 = 1342597691417$.</div></section>
+<section class="cau" id="c21" data-n="21" data-loai="sa" data-da="4134657988719"><header><span class="so">Câu 21</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{25}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="13" aria-label="Đáp số câu 21"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{25} = 2u_{24} + 3u_{23} + u_{22} + 2 \cdot 25^3 = 4134657988719$.</div></section>
+<section class="cau" id="c22" data-n="22" data-loai="sa" data-da="12733074662529"><header><span class="so">Câu 22</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{26}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="14" aria-label="Đáp số câu 22"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{26} = 2u_{25} + 3u_{24} + u_{23} + 2 \cdot 26^3 = 12733074662529$.</div></section>
+<section class="cau" id="c23" data-n="23" data-loai="sa" data-da="39212721021998"><header><span class="so">Câu 23</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{27}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="14" aria-label="Đáp số câu 23"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{27} = 2u_{26} + 3u_{25} + u_{24} + 2 \cdot 27^3 = 39212721021998$.</div></section>
+<section class="cau" id="c24" data-n="24" data-loai="sa" data-da="120759324064206"><header><span class="so">Câu 24</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{28}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="15" aria-label="Đáp số câu 24"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{28} = 2u_{27} + 3u_{26} + u_{25} + 2 \cdot 28^3 = 120759324064206$.</div></section>
+<section class="cau" id="c25" data-n="25" data-loai="sa" data-da="371889885905713"><header><span class="so">Câu 25</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{29}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="15" aria-label="Đáp số câu 25"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{29} = 2u_{28} + 3u_{27} + u_{26} + 2 \cdot 29^3 = 371889885905713$.</div></section>
+<section class="cau" id="c26" data-n="26" data-loai="sa" data-da="1145270465080042"><header><span class="so">Câu 26</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{30}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="16" aria-label="Đáp số câu 26"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{30} = 2u_{29} + 3u_{28} + u_{27} + 2 \cdot 30^3 = 1145270465080042$.</div></section>
+<section class="cau" id="c27" data-n="27" data-loai="sa" data-da="3526969912001011"><header><span class="so">Câu 27</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{31}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="16" aria-label="Đáp số câu 27"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{31} = 2u_{30} + 3u_{29} + u_{28} + 2 \cdot 31^3 = 3526969912001011$.</div></section>
+<section class="cau" id="c28" data-n="28" data-loai="sa" data-da="10861641105213397"><header><span class="so">Câu 28</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{32}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="17" aria-label="Đáp số câu 28"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{32} = 2u_{31} + 3u_{30} + u_{29} + 2 \cdot 32^3 = 10861641105213397$.</div></section>
+<section class="cau" id="c29" data-n="29" data-loai="sa" data-da="33449462411581743"><header><span class="so">Câu 29</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{33}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="17" aria-label="Đáp số câu 29"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{33} = 2u_{32} + 3u_{31} + u_{30} + 2 \cdot 33^3 = 33449462411581743$.</div></section>
+<section class="cau" id="c30" data-n="30" data-loai="sa" data-da="103010818050883296"><header><span class="so">Câu 30</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{34}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="18" aria-label="Đáp số câu 30"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{34} = 2u_{33} + 3u_{32} + u_{31} + 2 \cdot 34^3 = 103010818050883296$.</div></section>
+<section class="cau" id="c31" data-n="31" data-loai="sa" data-da="317231664441810968"><header><span class="so">Câu 31</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{35}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="18" aria-label="Đáp số câu 31"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{35} = 2u_{34} + 3u_{33} + u_{32} + 2 \cdot 35^3 = 317231664441810968$.</div></section>
+<section class="cau" id="c32" data-n="32" data-loai="sa" data-da="976945245447946879"><header><span class="so">Câu 32</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{36}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="18" aria-label="Đáp số câu 32"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{36} = 2u_{35} + 3u_{34} + u_{33} + 2 \cdot 36^3 = 976945245447946879$.</div></section>
+<section class="cau" id="c33" data-n="33" data-loai="sa" data-da="3008596302272311264"><header><span class="so">Câu 33</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{37}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="19" aria-label="Đáp số câu 33"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{37} = 2u_{36} + 3u_{35} + u_{34} + 2 \cdot 37^3 = 3008596302272311264$.</div></section>
+<section class="cau" id="c34" data-n="34" data-loai="sa" data-da="9265260005330383877"><header><span class="so">Câu 34</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{38}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="19" aria-label="Đáp số câu 34"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{38} = 2u_{37} + 3u_{36} + u_{35} + 2 \cdot 38^3 = 9265260005330383877$.</div></section>
+<section class="cau" id="c35" data-n="35" data-loai="sa" data-da="28533254162925767063"><header><span class="so">Câu 35</span></header><div class="de">Câu 10 (tiếp). Cho dãy số $(u_n)$ biết $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_n = 2u_{n-1} + 3u_{n-2} + u_{n-3} + 2n^3$ với $(n \ge 4)$ (dữ kiện Câu 10). Tính $u_{39}$ (nhập số nguyên liền, không dấu chấm nghìn).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="20" aria-label="Đáp số câu 35"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điền tiếp bảng tính như ở ô $u_{20}$; theo công thức truy hồi $u_{39} = 2u_{38} + 3u_{37} + u_{36} + 2 \cdot 39^3 = 28533254162925767063$.</div></section>
+</main>
+<footer></footer>
+<script id="du-lieu" type="application/json">{"ban": "trinh-chieu", "ma": "mtct-tphcm-2026", "ten": "TP. HỒ CHÍ MINH 2025–2026", "phut": 90, "gas": "", "tong": 17.5, "coTuLuan": false}</script>
+<script>
+(function(){
+'use strict';
+var D=JSON.parse(document.getElementById('du-lieu').textContent),than=document.getElementById('than'),cc=document.getElementById('cong-cu');
+var CAU=[].slice.call(document.querySelectorAll('.cau'));
+var KHOA='de-toan:'+location.pathname+':'+D.ma+':'+D.ban;
+function doc(){try{return JSON.parse(localStorage.getItem(KHOA)||'null')}catch(e){return null}}
+function ghi(o){try{localStorage.setItem(KHOA,JSON.stringify(o))}catch(e){}}
+function tao(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function nut(x,f,cha,c){var b=tao('button',c,x);b.type='button';b.addEventListener('click',f);(cha||cc).append(b);return b}
+function so(v){return String(v).replace(/\s/g,'').replace('−','-').replace(',','.')}
+function bang(a,b){a=so(a);b=so(b);if(a==='')return false;return a===b||(!isNaN(a)&&!isNaN(b)&&Math.abs(a-b)<1e-9)}
+/* đọc / đặt câu trả lời của một câu */
+function lay(c){var l=c.dataset.loai,x;
+  if(l==='mc'){x=c.querySelector('.p.chon');return x?x.dataset.k:''}
+  if(l==='tf')return [].map.call(c.querySelectorAll('.y'),function(y){var b=y.querySelector('.chon');return b?b.dataset.k:'-'}).join('');
+  x=c.querySelector('input,textarea');return x?x.value.trim():''}
+function dat(c,v){var l=c.dataset.loai;if(!v)return;
+  if(l==='mc'){var p=c.querySelector('.p[data-k="'+v+'"]');if(p)p.classList.add('chon')}
+  else if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){var b=y.querySelector('[data-k="'+v[i]+'"]');if(b)b.classList.add('chon')});
+  else c.querySelector('input,textarea').value=v}
+function daLam(c){var v=lay(c);return c.dataset.loai==='tf'?/[DS]/.test(v):v!==''}
+function diemCau(l,v,k){
+  if(l==='mc')return v===k?.25:0;
+  if(l==='sa')return bang(v,k)?.5:0;
+  if(l==='tf'){var n=0;for(var i=0;i<4;i++)n+=v[i]===k[i];return [0,.1,.25,.5,1][n]}
+  return 0}
+function chuDA(l,k){return l==='tf'?k.split('').map(function(x,i){return 'abcd'[i]+') '+(x==='D'?'Đúng':'Sai')}).join(' · '):k}
+/* tô đúng/sai; lo = lộ cả đáp án đúng */
+function to(c,lo){var l=c.dataset.loai,k=c.dataset.da,v=lay(c);
+  if(l==='mc')c.querySelectorAll('.p').forEach(function(p){p.classList.toggle('dung',p.dataset.k===k&&(lo||v===k));p.classList.toggle('sai',p.dataset.k===v&&v!==k)});
+  if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){y.querySelectorAll('button').forEach(function(b){var ch=b.classList.contains('chon');b.classList.toggle('dung',b.dataset.k===k[i]&&(lo||ch));b.classList.toggle('sai',ch&&b.dataset.k!==k[i])})});
+  if(l==='sa'){var i=c.querySelector('input');i.classList.toggle('dung',bang(v,k));i.classList.toggle('sai',v!==''&&!bang(v,k))}}
+function boTo(c){c.querySelectorAll('.dung,.sai').forEach(function(x){x.classList.remove('dung','sai')});var b=c.querySelector('.bao');if(b)b.textContent=''}
+function dungHet(c){var l=c.dataset.loai;return l==='tf'?lay(c)===c.dataset.da:l==='sa'?bang(lay(c),c.dataset.da):lay(c)===c.dataset.da}
+var khoa=false,saiKhiDoi=function(){};
+than.addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;var c=b.closest('.cau');if(!c)return;
+  if(b.classList.contains('p')){
+    if(khoa||c.dataset.xong)return;
+    c.querySelectorAll('.p').forEach(function(x){x.classList.toggle('chon',x===b)});
+    if(D.ban!=='lam-bai')kiem(c);saiKhiDoi(c);
+  }else if(b.parentNode.classList.contains('nut2')){
+    if(khoa||c.dataset.xong)return;
+    boTo(c);b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('chon',x===b)});saiKhiDoi(c);
+  }else if(b.classList.contains('kt'))kiem(c);
+  else if(b.classList.contains('hd')){to(c,true);c.querySelector('.bao').textContent='Đáp án: '+chuDA(c.dataset.loai,c.dataset.da)}
+  else if(b.classList.contains('lgb'))moLG(c,c.querySelector('.lg').hidden);
+  else if(b.classList.contains('tex')){var t='\\begin{ex}'+b.dataset.tex+'\n\\end{ex}';
+    var ok=function(){b.textContent='Đã chép ✓';setTimeout(function(){b.textContent='Chép mã LaTeX'},1500)};
+    var tay=function(){var a=tao('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok()};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,tay);else tay()}
+});
+than.addEventListener('input',function(ev){var c=ev.target.closest('.cau');if(c){boTo(c);saiKhiDoi(c)}});
+than.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){var c=ev.target.closest('.cau');if(c&&c.dataset.da!==undefined&&D.ban!=='lam-bai')kiem(c)}});
+function moLG(c,mo){var g=c.querySelector('.lg'),b=c.querySelector('.lgb');if(!g)return;g.hidden=!mo;b.textContent=mo?'Ẩn lời giải':'Xem lời giải';b.setAttribute('aria-expanded',mo)}
+function kiem(c){var bao=c.querySelector('.bao');
+  if(!daLam(c)||(c.dataset.loai==='tf'&&/-/.test(lay(c)))){bao.textContent='Em trả lời đủ rồi bấm Kiểm tra nhé.';return}
+  var ok=dungHet(c);to(c,D.ban==='luyen-tap');
+  bao.textContent=ok?'✓ Chính xác!':D.ban==='luyen-tap'?'✗ Chưa đúng. Đáp án: '+chuDA(c.dataset.loai,c.dataset.da):'✗ Chưa đúng, em thử lại.';
+  if(D.ban==='luyen-tap'){c.dataset.xong=ok?'dung':'sai';moLG(c,true)}
+  saiKhiDoi(c)}
+/* ===== Bài giảng ===== */
+function baiGiang(){
+  var het=nut('Hiện tất cả lời giải',function(){var mo=het.getAttribute('aria-pressed')!=='true';het.setAttribute('aria-pressed',mo);het.textContent=mo?'Ẩn tất cả lời giải':'Hiện tất cả lời giải';CAU.forEach(function(c){moLG(c,mo)})});
+  than.prepend(bangSo(function(c){c.scrollIntoView({behavior:'smooth'})}));
+}
+function bangSo(f){var d=tao('nav','bangso'),truoc='';d.setAttribute('aria-label','Danh sách câu');var p=0;
+  CAU.forEach(function(c){if(c.dataset.loai!==truoc){truoc=c.dataset.loai;p++;d.append(tao('i','',['','I','II','III','IV','V','VI'][p]))}
+    var b=nut(c.querySelector('.so').textContent.replace('Câu ',''),function(){f(c)},d);b.dataset.c=c.dataset.n;b.setAttribute('aria-label','Phần '+p+' câu '+b.textContent)});
+  return d}
+function nutSo(c){return than.querySelector('.bangso [data-c="'+c.dataset.n+'"]')}
+/* ===== Luyện tập ===== */
+function luyenTap(){
+  var st=doc()||{i:0,v:{},x:{}},bs=bangSo(function(c){den(CAU.indexOf(c))}),dem=tao('span');
+  than.prepend(bs);cc.append(dem);
+  nut('Làm lại',function(){try{localStorage.removeItem(KHOA)}catch(e){}location.reload()});
+  document.querySelectorAll('.phan').forEach(function(h){h.hidden=true});
+  var d=tao('div','dieu');nut('← Câu trước',function(){den(i-1)},d,'nutto');nut('Câu sau →',function(){den(i+1)},d,'nutto');than.append(d);
+  CAU.forEach(function(c){dat(c,st.v[c.dataset.n]);if(st.x[c.dataset.n]){c.dataset.xong=st.x[c.dataset.n];to(c,true);moLG(c,true);var n=c.querySelector('input');if(n)n.readOnly=true}});
+  var i=Math.min(st.i||0,CAU.length-1);
+  function cap(){var x=0,y=0;CAU.forEach(function(c){var b=nutSo(c),k=c.dataset.xong;b.classList.toggle('dung',k==='dung');b.classList.toggle('sai',k==='sai');b.classList.toggle('nay',CAU[i]===c);if(k){y++;x+=k==='dung'}});dem.textContent='Đúng '+x+'/'+y+' · đã làm '+y+'/'+CAU.length}
+  function luu(){st={i:i,v:{},x:{}};CAU.forEach(function(c){st.v[c.dataset.n]=lay(c);if(c.dataset.xong)st.x[c.dataset.n]=c.dataset.xong});ghi(st)}
+  function den(k){if(k<0||k>=CAU.length)return;i=k;CAU.forEach(function(c,j){c.hidden=j!==i});d.children[0].disabled=i===0;d.children[1].disabled=i===CAU.length-1;cap();luu()}
+  saiKhiDoi=function(c){if(c.dataset.xong){var n=c.querySelector('input');if(n)n.readOnly=true}cap();luu()};
+  den(i)}
+/* ===== Làm bài ===== */
+function lamBai(){
+  var st=doc()||{},dh=tao('span','dongho'),gio;cc.append(dh);
+  var bs=bangSo(function(c){c.scrollIntoView({behavior:'smooth'})}),kq=tao('div','the'),dau=tao('form','the'),nop;
+  kq.hidden=true;
+  dau.innerHTML='<h2>Thông tin thí sinh</h2><label>Họ và tên<input name="ten" required maxlength="80" autocomplete="name"></label><label>Lớp<input name="lop" required maxlength="20"></label><p></p><button class="nutto">Bắt đầu làm bài</button>';
+  dau.querySelector('p').textContent='Thời gian '+D.phut+' phút, tính từ lúc bấm Bắt đầu. Hết giờ bài tự nộp. Tải lại trang không mất bài.'+(D.gas?' Họ tên, lớp và bài làm được gửi về bảng điểm của giáo viên.':'');
+  than.prepend(dau,kq,bs);
+  nop=nut('Nộp bài',function(){var t=CAU.filter(function(c){return !daLam(c)}).length;
+    if(!nop.dataset.hoi){nop.dataset.hoi=1;nop.textContent=(t?'Còn '+t+' câu trống. ':'')+'Bấm lần nữa để nộp';setTimeout(function(){delete nop.dataset.hoi;nop.textContent='Nộp bài'},5000);return}
+    ketThuc()},than,'nutto');
+  function hien(m){[].forEach.call(than.children,function(x){if(x!==dau&&x!==kq)x.hidden=!m});dau.hidden=m}
+  function tick(){var c=Math.ceil((st.het-Date.now())/1000);if(c<=0){dh.textContent='HẾT GIỜ';ketThuc();return}
+    dh.textContent=('0'+Math.floor(c/60)).slice(-2)+':'+('0'+c%60).slice(-2)}
+  function chay(){hien(true);CAU.forEach(function(c){dat(c,(st.v||{})[c.dataset.n])});CAU.forEach(dau1);gio=setInterval(tick,500);tick()}
+  function dau1(c){nutSo(c).classList.toggle('day',daLam(c))}
+  function gom(){var v={};CAU.forEach(function(c){v[c.dataset.n]=lay(c)});return v}
+  saiKhiDoi=function(c){dau1(c);st.v=gom();ghi(st)};
+  dau.addEventListener('submit',function(ev){ev.preventDefault();st={ten:dau.ten.value.trim(),lop:dau.lop.value.trim(),het:Date.now()+D.phut*6e4,bat:Date.now(),luot:Date.now().toString(36)+Math.random().toString(36).slice(2,9),v:{}};if(!st.ten||!st.lop)return;ghi(st);chay()});
+  function khoaBai(){khoa=true;clearInterval(gio);dh.textContent='ĐÃ NỘP';nop.hidden=true;CAU.forEach(function(c){c.querySelectorAll('input,textarea').forEach(function(x){x.readOnly=true})})}
+  function ketThuc(){if(st.nop)return;st.v=gom();st.nop=Date.now();ghi(st);khoaBai();cham()}
+  function ra(o){st.kq=o;ghi(st);kq.hidden=false;kq.textContent='';
+    kq.append(tao('h2','','Kết quả của '+st.ten+' ('+st.lop+')'));
+    var f=function(x){return (Math.round(x*100)/100).toLocaleString('vi-VN')};
+    kq.append(tao('p','diem',f(o.diem)+' / '+f(o.tong)+' điểm'));
+    if(o.tong>0&&o.tong!==10)kq.append(tao('p','','Quy về thang 10: '+f(o.diem/o.tong*10)));
+    if(D.coTuLuan)kq.append(tao('p','','Chưa gồm phần tự luận, thầy cô chấm riêng.'));
+    CAU.forEach(function(c){var r=(o.cau||{})[c.dataset.n],b=nutSo(c);if(r===undefined)return;b.classList.remove('day');b.classList.add(r==='dung'?'dung':'sai');
+      if(c.dataset.da!==undefined)to(c,true);else if(c.dataset.loai==='mc'){var p=c.querySelector('.p.chon');if(p)p.classList.add(r==='dung'?'dung':'sai')}});
+    kq.scrollIntoView()}
+  function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
+  var dang=false;
+  function cham(){
+    if(!D.gas){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});ra(o);return}
+    if(dang)return;dang=true;cho('Đang gửi bài…');
+    /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
+    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
+    .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
+  window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
+  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+/* ===== Trình chiếu ===== */
+function trinhChieu(){
+  var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);
+  var t=nut('◀',function(){den(i-1)});t.setAttribute('aria-label','Câu trước');cc.append(dem);
+  var s=nut('▶',function(){den(i+1)});s.setAttribute('aria-label','Câu sau');
+  nut('A−',function(){cỡ(-.15)});nut('A+',function(){cỡ(.15)});
+  var b=nut('Bút',function(){but=!but;b.setAttribute('aria-pressed',but);cv.classList.toggle('bat',but)});b.setAttribute('aria-pressed',false);
+  nut('Xóa nét',function(){net[i]=[];ve()});
+  var dhb=nut('Bấm giờ',function(){if(g){clearInterval(g);g=null;dhb.textContent='Bấm giờ';return}var h=Date.now()+12e4;g=setInterval(function f(){var c=Math.max(0,Math.ceil((h-Date.now())/1000));dhb.textContent=Math.floor(c/60)+':'+('0'+c%60).slice(-2);if(!c){clearInterval(g);g=null;dhb.textContent='Hết giờ'}},250)});
+  nut('Toàn màn hình',function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()});
+  function cỡ(d){co=Math.min(3,Math.max(.8,co+d));document.body.style.setProperty('--co',co);setTimeout(ve,60)}
+  function den(k){if(k<0||k>=CAU.length)return;CAU[i].classList.remove('nay');i=k;CAU[i].classList.add('nay');than.scrollTop=0;dem.textContent=(i+1)+'/'+CAU.length;ve()}
+  function ve(){var w=than.clientWidth,h=Math.max(than.clientHeight,CAU[i].offsetHeight+20),r=window.devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=w*r;cv.height=h*r;var x=cv.getContext('2d');x.scale(r,r);x.strokeStyle='#C62828';x.lineWidth=3;x.lineCap=x.lineJoin='round';(net[i]||[]).forEach(function(n){x.beginPath();n.forEach(function(p,j){j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()})}
+  var dangVe=null;
+  cv.addEventListener('pointerdown',function(e){if(!but)return;cv.setPointerCapture(e.pointerId);dangVe=[[e.offsetX,e.offsetY]];(net[i]=net[i]||[]).push(dangVe)});
+  cv.addEventListener('pointermove',function(e){if(dangVe){dangVe.push([e.offsetX,e.offsetY]);ve()}});
+  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){dangVe=null})});
+  document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown')den(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')den(i-1)});
+  window.addEventListener('resize',ve);than.addEventListener('click',function(){setTimeout(ve,30)});den(0)}
+({'bai-giang':baiGiang,'luyen-tap':luyenTap,'lam-bai':lamBai,'trinh-chieu':trinhChieu})[D.ban]();
+})();
+
+</script>
+</body>
+</html>
